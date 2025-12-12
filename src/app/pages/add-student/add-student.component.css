@@ -1,0 +1,132 @@
+h2 { margin: 0 0 12px; font-size: 18px; }
+
+.form {
+  display: grid;
+  gap: 12px;
+  max-width: 620px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+label { font-weight: 700; }
+
+.req { color: #ffb4b4; }
+
+input, select {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(0,0,0,0.18);
+  color: #e8eefc;
+  outline: none;
+}
+
+/* Make native select dropdowns match dark theme where supported */
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Dropdown list (options) styling — browser support varies but works in many modern browsers */
+select option {
+  background-color: #131821; /* dark popup background */
+  color: #e8eefc;            /* light text */
+}
+
+/* Hover/selected option styles */
+select option:checked,
+select option:hover {
+  background-color: #24303a; /* slightly lighter for highlight */
+  color: #ffffff;
+}
+
+.radio-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.radio {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04);
+}
+
+.check {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.error {
+  font-size: 12px;
+  color: #ffb4b4;
+}
+
+.info {
+  margin-top: 6px;
+  font-size: 12px;
+  opacity: 0.9;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px dashed rgba(255,255,255,0.18);
+}
+
+/* Layout for class select + message on same line */
+.class-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.class-row select {
+  min-width: 180px;
+  flex: 0 0 auto;
+}
+
+.class-row .info {
+  margin-top: 0;
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.02);
+  color: #cfe6ff;
+  font-style: italic;
+  border-style: dashed;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+.btn {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.14);
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.btn.primary {
+  background: #e8eefc;
+  color: #0b1220;
+  border-color: transparent;
+}
+
+.btn.ghost {
+  background: rgba(255,255,255,0.04);
+  color: #e8eefc;
+}

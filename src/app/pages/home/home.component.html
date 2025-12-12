@@ -1,0 +1,36 @@
+<div class="header-row">
+  <h2>All Students</h2>
+  <a class="btn" routerLink="/add">+ Add Student</a>
+</div>
+
+<div class="grid" *ngIf="students$ | async as students">
+  <div class="empty" *ngIf="students.length === 0">
+    No students yet. Click "Add Student".
+  </div>
+
+  <div class="card" *ngFor="let s of students">
+    <div class="name">{{ s.name }}
+      <button class="btn small danger" (click)="deleteStudent(s.id)" title="Delete student" style="float:right">Delete</button>
+    </div>
+
+    <div class="row">
+      <span class="label">Class</span>
+      <span class="value">Class {{ s.class }}</span>
+    </div>
+
+    <div class="row">
+      <span class="label">Gender</span>
+      <span class="value">{{ s.gender }}</span>
+    </div>
+
+    <div class="row">
+      <span class="label">Hobby</span>
+      <span class="value">{{ hobbyText(s) }}</span>
+    </div>
+
+    <div class="row">
+      <span class="label">Favorite Subject</span>
+      <span class="value">{{ s.favouriteSubject || '—' }}</span>
+    </div>
+  </div>
+</div>

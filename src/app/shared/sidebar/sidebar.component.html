@@ -1,0 +1,22 @@
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">S</div>
+    <div class="brand-text">
+      <div class="name">Students</div>
+      <div class="tag">Angular • Reactive Forms</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Home
+    </a>
+    <a routerLink="/add" routerLinkActive="active">
+      Add Student
+    </a>
+  </nav>
+
+  <div class="hint">
+    Tip: Add a student → Save → redirected to Home list.
+  </div>
+</aside>

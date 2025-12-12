@@ -1,0 +1,77 @@
+<h2>Add Student</h2>
+
+<form class="form" [formGroup]="form" (ngSubmit)="save()">
+
+  <!-- Name -->
+  <div class="field">
+    <label>Name <span class="req">*</span></label>
+    <input type="text" formControlName="name" placeholder="Enter full name" />
+    <div class="error" *ngIf="f['name'].touched && f['name'].invalid">
+      <div *ngIf="f['name'].errors?.['required']">Name is required.</div>
+      <div *ngIf="f['name'].errors?.['minlength']">Name must be at least 5 characters.</div>
+    </div>
+  </div>
+
+  <!-- Class -->
+  <div class="field">
+    <label>Class <span class="req">*</span></label>
+    <div class="class-row">
+      <select formControlName="class">
+        <option value="" disabled>Select class</option>
+        <option *ngFor="let c of classes" [ngValue]="c">Class {{ c }}</option>
+      </select>
+
+      <!-- Required messages shown inline next to the select -->
+      <div class="info" *ngIf="form.get('class')?.value">
+        "{{ classMessage() }}"
+      </div>
+    </div>
+
+    <div class="error" *ngIf="f['class'].touched && f['class'].invalid">
+      Class is required.
+    </div>
+  </div>
+
+  <!-- Gender -->
+  <div class="field">
+    <label>Gender <span class="req">*</span></label>
+    <div class="radio-row">
+      <label class="radio" *ngFor="let g of genders">
+        <input type="radio" [value]="g" formControlName="gender" />
+        <span>{{ g }}</span>
+      </label>
+    </div>
+
+    <div class="error" *ngIf="f['gender'].touched && f['gender'].invalid">
+      Gender is required.
+    </div>
+  </div>
+
+  <!-- Has hobby -->
+  <div class="field">
+    <label class="check">
+      <input type="checkbox" formControlName="hasHobby" />
+      <span>I have a hobby</span>
+    </label>
+  </div>
+
+  <!-- Hobby (only visible when checked) -->
+  <div class="field" *ngIf="form.get('hasHobby')?.value">
+    <label>Hobby</label>
+    <input type="text" formControlName="hobby" placeholder="e.g., Cricket, Music, Gaming" />
+  </div>
+
+  <!-- Favourite Subject (optional) -->
+  <div class="field">
+    <label>Favourite Subject (optional)</label>
+    <select formControlName="favouriteSubject">
+      <option value="">-- Select (optional) --</option>
+      <option *ngFor="let s of subjects" [value]="s">{{ s }}</option>
+    </select>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn ghost" (click)="cancel()">Cancel</button>
+    <button type="submit" class="btn primary">Save Student</button>
+  </div>
+</form>
